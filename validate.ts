@@ -25,6 +25,14 @@ export function validate(line: string): string[] {
     errors.push("entry must not contain control or format characters");
   }
   if (/[^\x20-\x7e]/.test(line)) errors.push("entry must be plain printable ASCII");
+  // One sentence, as the brief demands: sentence-ending punctuation may
+  // appear only once, as the final character. The champion's two semicolons
+  // carry its three beats (not a crash / I quit / the eleven-replay
+  // evidence and verdict) inside that single sentence.
+  const endings = line.match(/[.!?]/g) ?? [];
+  if (endings.length !== 1 || !/[.!?]$/.test(line)) {
+    errors.push("entry must be exactly one sentence ending in . ! or ?");
+  }
   return errors;
 }
 
